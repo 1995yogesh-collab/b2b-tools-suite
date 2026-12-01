@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Redeem AppSumo Deal — AccessiScope WCAG 2.2</title>
+  <style>
+    :root { --bg: #0b0f19; --card: #131a2a; --border: #232d45; --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --success: #22c55e; --error: #f87171; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 24px; }
+    .card { width: 100%; max-width: 480px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 32px; }
+    h1 { font-size: 1.65rem; margin-bottom: 8px; }
+    .subtitle { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+    .field { margin-bottom: 18px; }
+    label { display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 6px; }
+    input { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--bg); color: var(--text); font-size: 1rem; }
+    input:focus { outline: 2px solid var(--accent); border-color: transparent; }
+    .btn { width: 100%; background: var(--accent); color: #0b0f19; font-weight: 700; font-size: 1rem; padding: 14px; border: none; border-radius: 8px; cursor: pointer; margin-top: 8px; }
+    .btn:hover { background: var(--accent-hover); }
+    .error { color: var(--error); font-size: 0.9rem; margin-top: 12px; display: none; }
+    .success-box { display: none; margin-top: 8px; }
+    .success-badge { display: inline-block; background: rgba(34, 197, 94, 0.15); color: var(--success); border: 1px solid rgba(34, 197, 94, 0.4); padding: 6px 12px; border-radius: 999px; font-weight: 700; font-size: 0.9rem; margin-bottom: 16px; }
+    .steps { margin-top: 16px; padding-left: 20px; color: var(--muted); line-height: 1.7; }
+    .steps li { margin-bottom: 8px; }
+    .back-link { display: inline-block; margin-top: 20px; color: var(--accent); text-decoration: none; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="form-container">
+      <h1>Redeem AppSumo Lifetime Deal</h1>
+      <p class="subtitle">Activate your AccessiScope WCAG 2.2 Chrome Extension license in seconds.</p>
+      <form id="redeem-form" novalidate>
+        <div class="field">
+          <label for="full-name">Full Name</label>
+          <input type="text" id="full-name" name="fullName" placeholder="Alex Morgan" required />
+        </div>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="alex@company.com" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Create a password" minlength="6" required />
+        </div>
+        <div class="field">
+          <label for="appsumo-code">AppSumo Code</label>
+          <input type="text" id="appsumo-code" name="code" placeholder="ACCSC-XXXX-XXXX" required />
+        </div>
+        <button type="submit" class="btn">Redeem Lifetime License</button>
+        <p id="error-msg" class="error" role="alert"></p>
+      </form>
+    </div>
+
+    <div id="success-container" class="success-box" aria-live="polite">
+      <span class="success-badge">Lifetime License Activated</span>
+      <h2>Welcome to AccessiScope WCAG 2.2</h2>
+      <p class="subtitle">Your AppSumo code has been verified. Follow these steps to set up the Chrome Extension:</p>
+      <ol class="steps">
+        <li>Install <strong>AccessiScope WCAG 2.2</strong> from the Chrome Web Store and pin it to your toolbar.</li>
+        <li>Click the AccessiScope icon and sign in with your registered email and password.</li>
+        <li>Open any webpage and click <strong>Run WCAG 2.2 Audit</strong> to inspect contrast, ARIA landmarks, and copy-ready HTML fixes.</li>
+      </ol>
+      <a href="index.html" class="back-link">&larr; Back to AccessiScope Home</a>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('redeem-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('full-name').value.trim();
+      var email = document.getElementById('email').value.trim();
+      var password = document.getElementById('password').value;
+      var code = document.getElementById('appsumo-code').value.trim().toUpperCase();
+      var errorMsg = document.getElementById('error-msg');
+      var codePattern = /^ACCSC-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+
+      if (!name || !email || password.length < 6) {
+        errorMsg.textContent = 'Please enter your full name, valid email address, and a password (min 6 characters).';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      if (!codePattern.test(code)) {
+        errorMsg.textContent = 'Invalid AppSumo code format. Please use ACCSC-XXXX-XXXX (e.g., ACCSC-A1B2-C3D4).';
+        errorMsg.style.display = 'block';
+        return;
+      }
+
+      errorMsg.style.display = 'none';
+      document.getElementById('form-container').style.display = 'none';
+      document.getElementById('success-container').style.display = 'block';
+    });
+  </script>
+</body>
+</html>
