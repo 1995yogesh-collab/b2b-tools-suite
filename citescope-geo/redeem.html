@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CiteScope GEO - AppSumo Code Redemption</title>
+  <style>
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background: #f4f7fb; margin: 0; padding: 40px 16px; color: #1e293b; }
+    .container { max-width: 480px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 32px; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.08); }
+    .badge { display: inline-block; background: #fef3c7; color: #b45309; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-bottom: 12px; }
+    h1 { margin: 0 0 8px; font-size: 24px; color: #0f172a; }
+    .subtitle { margin: 0 0 24px; font-size: 14px; color: #64748b; }
+    .field { margin-bottom: 16px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #334155; }
+    input { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; }
+    input:focus { outline: none; border-color: #2563eb; box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+    .btn { width: 100%; padding: 12px; background: #2563eb; color: #fff; border: none; border-radius: 8px; font-size: 15px; font-weight: 600; cursor: pointer; margin-top: 8px; }
+    .btn:hover { background: #1d4ed8; }
+    .note { font-size: 12px; color: #64748b; text-align: center; margin-top: 12px; }
+    .error { display: none; background: #fee2e2; color: #b91c1c; padding: 10px 12px; border-radius: 8px; font-size: 13px; margin-bottom: 16px; }
+    .success { display: none; }
+    .success-header { background: #dcfce7; color: #166534; padding: 16px; border-radius: 8px; margin-bottom: 20px; }
+    .success-header h2 { margin: 0 0 4px; font-size: 18px; }
+    .steps { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px 20px; }
+    .steps h3 { margin: 0 0 10px; font-size: 15px; }
+    .steps ol { margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.6; color: #334155; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <span class="badge">AppSumo Lifetime Deal</span>
+    <h1>Redeem CiteScope GEO</h1>
+    <p class="subtitle">Activate your Lifetime License with your AppSumo redemption code. No credit card or phone number required.</p>
+
+    <div id="errorBox" class="error"></div>
+
+    <form id="redeemForm" novalidate>
+      <div class="field">
+        <label for="fullName">Full Name</label>
+        <input type="text" id="fullName" name="fullName" placeholder="Jane Doe" required />
+      </div>
+      <div class="field">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" name="email" placeholder="jane@example.com" required />
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" placeholder="Create a password (min. 8 characters)" minlength="8" required />
+      </div>
+      <div class="field">
+        <label for="code">AppSumo Redemption Code</label>
+        <input type="text" id="code" name="code" placeholder="CITEC-XXXX-XXXX" required />
+      </div>
+      <button type="submit" class="btn">Redeem Code &amp; Activate License</button>
+      <p class="note">Instant activation &bull; No payment details or phone verification needed</p>
+    </form>
+
+    <div id="successBox" class="success">
+      <div class="success-header">
+        <h2>Lifetime License Activated</h2>
+        <p id="licenseDetails" style="margin: 0; font-size: 13px;"></p>
+      </div>
+      <div class="steps">
+        <h3>Chrome Extension Setup Steps</h3>
+        <ol>
+          <li>Open the Chrome Web Store and install the <strong>CiteScope GEO</strong> extension.</li>
+          <li>Click the puzzle icon in Chrome's toolbar and pin <strong>CiteScope GEO</strong> for quick access.</li>
+          <li>Open the extension and sign in using your registered email and password to sync your Lifetime License.</li>
+          <li>Start analyzing AI citations and GEO visibility directly from your browser.</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const form = document.getElementById("redeemForm");
+    const errorBox = document.getElementById("errorBox");
+    const successBox = document.getElementById("successBox");
+    const licenseDetails = document.getElementById("licenseDetails");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      errorBox.style.display = "none";
+
+      const fullName = document.getElementById("fullName").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+      const rawCode = document.getElementById("code").value.trim().toUpperCase();
+      const codePattern = /^CITEC-[A-Z0-9]{4}-[A-Z0-9]{4}$/;
+
+      if (!fullName || !email || !password || !rawCode) {
+        errorBox.textContent = "Please fill in all required fields.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      if (password.length < 8) {
+        errorBox.textContent = "Password must be at least 8 characters long.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      if (!codePattern.test(rawCode)) {
+        errorBox.textContent = "Invalid redemption code. Please use the format CITEC-XXXX-XXXX.";
+        errorBox.style.display = "block";
+        return;
+      }
+
+      form.style.display = "none";
+      licenseDetails.textContent = "Account: " + fullName + " (" + email + ") | Code: " + rawCode;
+      successBox.style.display = "block";
+    });
+  </script>
+</body>
+</html>
