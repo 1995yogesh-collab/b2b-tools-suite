@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CiteScope GEO — AI Search & Citation Readiness Auditor</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --surface: #131a2a;
+    --border: #1e293b;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --success: #22c55e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .logo { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+  .badge {
+    background: rgba(56, 189, 248, 0.12);
+    color: var(--accent);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+  }
+  .hero {
+    text-align: center;
+    padding: 80px 0 60px;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #38bdf8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 680px;
+    margin: 0 auto 36px;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--accent);
+    color: #0b0f19;
+    font-weight: 700;
+    padding: 16px 32px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 1.05rem;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent-hover); transform: translateY(-2px); }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    padding: 40px 0 70px;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+  }
+  .card h3 { font-size: 1.25rem; margin-bottom: 12px; color: #ffffff; }
+  .card p { color: var(--muted); font-size: 0.96rem; }
+  .pricing {
+    padding: 60px 0 90px;
+    text-align: center;
+  }
+  .pricing h2 { font-size: 2rem; margin-bottom: 12px; }
+  .pricing-subtitle { color: var(--muted); margin-bottom: 40px; }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 360px));
+    justify-content: center;
+    gap: 24px;
+  }
+  .price-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 32px;
+    text-align: left;
+  }
+  .price-card.featured {
+    border-color: var(--accent);
+    box-shadow: 0 0 30px rgba(56, 189, 248, 0.12);
+  }
+  .price-tag {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 14px 0;
+  }
+  .price-tag span { font-size: 1rem; color: var(--muted); font-weight: 500; }
+  .strike { text-decoration: line-through; color: var(--muted); font-size: 1.1rem; margin-left: 8px; }
+  .price-card ul { list-style: none; margin: 20px 0 28px; }
+  .price-card li { margin-bottom: 10px; color: var(--muted); }
+  .price-card li::before { content: "✓ "; color: var(--success); font-weight: 700; }
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div class="logo">CiteScope GEO</div>
+    <span class="badge">Chrome Extension</span>
+  </header>
+
+  <section class="hero">
+    <h1>Audit & Optimize Your Site for AI Search Citations</h1>
+    <p>CiteScope GEO — AI Search & Citation Readiness Auditor helps you inspect AI crawler access, generate llms.txt &amp; structured schema, and rewrite content for ChatGPT, Perplexity, and Google AI Overviews.</p>
+    <a class="btn-primary" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Download &amp; Redeem</a>
+  </section>
+
+  <section class="features">
+    <div class="card">
+      <h3>Live AI Crawler Diagnostics</h3>
+      <p>Instantly check robots.txt, meta directives, and page renderability for GPTBot, PerplexityBot, ClaudeBot, and Google-Extended right from your browser.</p>
+    </div>
+    <div class="card">
+      <h3>1-Click llms.txt &amp; Schema Generator</h3>
+      <p>Automatically generate clean llms.txt files and JSON-LD Schema markup tailored to your page content to boost machine readability and citation accuracy.</p>
+    </div>
+    <div class="card">
+      <h3>BYOK AI Rewrite &amp; Reports</h3>
+      <p>Bring your own API key (OpenAI, Anthropic, or Gemini) to generate GEO-optimized content rewrites and export client-ready readiness audit reports.</p>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <h2>Simple, Transparent Pricing</h2>
+    <p class="pricing-subtitle">Lock in lifetime access with our exclusive AppSumo launch offer.</p>
+    <div class="pricing-grid">
+      <div class="price-card featured">
+        <span class="badge">AppSumo Deal</span>
+        <div class="price-tag">$39 <span class="strike">$99</span> <span>/ lifetime</span></div>
+        <p style="color: var(--muted);">One-time payment. Full access to all CiteScope GEO features.</p>
+        <ul>
+          <li>Unlimited Live AI Crawler Diagnostics</li>
+          <li>1-Click llms.txt &amp; Schema Generator</li>
+          <li>BYOK AI Rewrite &amp; Exportable Reports</li>
+          <li>All Future Chrome Extension Updates</li>
+        </ul>
+        <a class="btn-primary" style="width: 100%; text-align: center;" href="https://drive.google.com/" target="_blank" rel="noopener noreferrer">Download &amp; Redeem</a>
+      </div>
+      <div class="price-card">
+        <span class="badge" style="color: var(--muted); border-color: var(--border); background: transparent;">Standard License</span>
+        <div class="price-tag">$99 <span>/ standard</span></div>
+        <p style="color: var(--muted);">Regular retail pricing after the AppSumo launch window closes.</p>
+        <ul>
+          <li>Full CiteScope GEO Chrome Extension</li>
+          <li>1-Click llms.txt &amp; Schema Generator</li>
+          <li>BYOK AI Rewrite &amp; Client Reports</li>
+          <li>Priority Email Support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 CiteScope GEO — AI Search &amp; Citation Readiness Auditor. All rights reserved.</p>
+  </footer>
+</div>
+</body>
+</html>
